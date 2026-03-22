@@ -1,0 +1,590 @@
+/* =============================================
+   ASHAY ZADE — RESUME WEBSITE
+   Theme: Formal Athletic — Navy, Slate, White
+   ============================================= */
+
+/* CSS VARIABLES — COLOR PALETTE */
+:root {
+  --navy:       #0a1628;
+  --navy-mid:   #112240;
+  --navy-light: #1a3a5c;
+  --slate:      #4a6080;
+  --slate-light:#8899aa;
+  --accent:     #c8a84b;       /* gold accent */
+  --accent-light:#e8c96a;
+  --white:      #ffffff;
+  --off-white:  #f4f6f8;
+  --text-body:  #2c3e50;
+  --text-muted: #607080;
+  --card-shadow: 0 4px 24px rgba(10,22,40,0.12);
+  --card-hover:  0 8px 40px rgba(10,22,40,0.22);
+  --radius:     12px;
+  --transition: 0.3s ease;
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--off-white);
+  color: var(--text-body);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+img { max-width: 100%; display: block; }
+
+/* =============================================
+   CONTAINER
+   ============================================= */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* =============================================
+   NAVIGATION BAR — Flexbox + Sticky
+   ============================================= */
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2.5rem;
+  border-bottom: 2px solid var(--accent);
+  transition: background var(--transition), box-shadow var(--transition);
+}
+
+#navbar.scrolled {
+  background: rgba(10, 22, 40, 0.97);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* Brand / Logo */
+.nav-brand {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 2rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+
+/* Nav Links — Flexbox */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-links li a {
+  color: var(--slate-light);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+  transition: color var(--transition), background var(--transition);
+}
+
+.nav-links li a:hover {
+  color: var(--white);
+  background: var(--navy-light);
+}
+
+/* CTA button in nav */
+.nav-links .nav-cta {
+  background: var(--accent);
+  color: var(--navy) !important;
+  font-weight: 600;
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+}
+
+.nav-links .nav-cta:hover {
+  background: var(--accent-light) !important;
+}
+
+/* Hamburger — mobile */
+.hamburger {
+  display: none;
+  font-size: 1.5rem;
+  color: var(--white);
+  cursor: pointer;
+}
+
+/* =============================================
+   HERO SECTION
+   ============================================= */
+#hero {
+  position: relative;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, var(--navy-light) 100%);
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Decorative background pattern */
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 60px,
+      rgba(200,168,75,0.04) 60px,
+      rgba(200,168,75,0.04) 61px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(200,168,75,0.04) 60px,
+      rgba(200,168,75,0.04) 61px
+    );
+  pointer-events: none;
+}
+
+/* Large decorative text */
+#hero::after {
+  content: 'SPORTS';
+  position: absolute;
+  bottom: -2rem;
+  right: -1rem;
+  font-family: 'Bebas Neue', cursive;
+  font-size: 14rem;
+  color: rgba(255,255,255,0.03);
+  pointer-events: none;
+  line-height: 1;
+  user-select: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+}
+
+.hero-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.hero-name {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(4rem, 10vw, 9rem);
+  color: var(--white);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--slate-light);
+  letter-spacing: 0.06em;
+  margin-bottom: 1.5rem;
+}
+
+.hero-divider {
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+  margin: 0 auto 1.5rem;
+  border-radius: 2px;
+}
+
+.hero-location {
+  font-size: 0.9rem;
+  color: var(--slate-light);
+  margin-bottom: 2.5rem;
+}
+
+/* Primary Button */
+.btn-primary {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem 2.5rem;
+  border-radius: 4px;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 4px 20px rgba(200,168,75,0.35);
+}
+
+.btn-primary:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(200,168,75,0.45);
+}
+
+/* =============================================
+   SECTION SHARED STYLES
+   ============================================= */
+section {
+  padding: 6rem 0;
+}
+
+.section-alt {
+  background: var(--white);
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--navy);
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--accent);
+  margin-top: 0.75rem;
+  border-radius: 2px;
+}
+
+/* =============================================
+   ABOUT SECTION
+   ============================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+  font-size: 1.05rem;
+}
+
+.about-text strong {
+  color: var(--navy);
+}
+
+/* Stat Cards */
+.about-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.stat-card {
+  background: var(--navy);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  border-left: 4px solid var(--accent);
+}
+
+.stat-number {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 3rem;
+  color: var(--accent);
+  line-height: 1;
+  min-width: 3rem;
+  text-align: center;
+}
+
+.stat-desc {
+  color: var(--slate-light);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* =============================================
+   CARDS GRID — Education & Experience
+   ============================================= */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.75rem;
+}
+
+/* Card Component — uses class selector */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(10,22,40,0.07);
+  position: relative;
+  transition: transform var(--transition), box-shadow var(--transition);
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--navy), var(--slate));
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--card-hover);
+}
+
+/* Highlight card variant — ID-like specificity via class */
+.highlight-card {
+  background: var(--navy);
+  border: 1px solid var(--navy-light);
+}
+
+.highlight-card::before {
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+}
+
+.highlight-card .card-title { color: var(--white); }
+.highlight-card .card-subtitle { color: var(--accent); }
+.highlight-card .card-desc { color: var(--slate-light); }
+
+/* "Current" badge — ID selector */
+.card-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+
+.card-badge.current {
+  background: rgba(200,168,75,0.15);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.card-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+
+.card-subtitle {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--slate);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.02em;
+}
+
+.card-meta {
+  font-size: 0.8rem;
+  color: var(--slate-light);
+  margin-bottom: 0.75rem;
+}
+
+.card-desc {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* =============================================
+   SKILLS SECTION
+   ============================================= */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-item {
+  background: var(--off-white);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  border: 1px solid rgba(10,22,40,0.08);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.skill-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-hover);
+  background: var(--white);
+}
+
+.skill-icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.skill-item h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+
+.skill-item p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* =============================================
+   CONTACT SECTION
+   ============================================= */
+#contact {
+  background: var(--navy);
+}
+
+#contact .section-label { color: var(--accent); }
+#contact .section-title { color: var(--white); }
+
+.contact-intro {
+  color: var(--slate-light);
+  font-size: 1.05rem;
+  margin-top: -1.5rem;
+  margin-bottom: 2.5rem;
+  max-width: 600px;
+}
+
+.contact-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--navy-light);
+  color: var(--slate-light);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  font-size: 0.95rem;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+  cursor: pointer;
+}
+
+.contact-item:hover {
+  background: var(--navy-mid);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.contact-icon { font-size: 1.2rem; }
+
+/* =============================================
+   FOOTER
+   ============================================= */
+#footer {
+  background: #060f1e;
+  color: var(--slate-light);
+  text-align: center;
+  padding: 1.5rem 2rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  border-top: 1px solid rgba(200,168,75,0.2);
+}
+
+/* =============================================
+   RESPONSIVE — MOBILE FIRST
+   ============================================= */
+@media (max-width: 768px) {
+
+  /* Hamburger menu */
+  .hamburger { display: block; }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    background: var(--navy-mid);
+    padding: 1rem 0 1.5rem;
+    gap: 0.1rem;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links li { width: 100%; text-align: center; }
+
+  .nav-links li a {
+    display: block;
+    padding: 0.75rem 2rem;
+    border-radius: 0;
+  }
+
+  /* About grid stacks */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* Hero */
+  #hero::after { font-size: 8rem; }
+
+  .hero-name { font-size: clamp(3rem, 15vw, 5rem); }
+
+  /* Sections */
+  section { padding: 4rem 0; }
+
+  .contact-cards { flex-direction: column; }
+  .contact-item { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  #navbar { padding: 1rem 1.5rem; }
+  .container { padding: 0 1.25rem; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+}
